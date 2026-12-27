@@ -2272,6 +2272,32 @@ button.xp-btn{border:0;cursor:pointer}
 @media (min-width:1024px) and (max-width:1279.98px){.cs .kl-type .kty{top:72px!important}}
 
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a31761f8-5197-4f5b-b708-f31e921d08d6" data-domains="olgakhramenko.github.io"></script>
+<script>
+/* Umami events: scroll depth, sections reached, clicks. Sent only on the live domain (data-domains above). */
+(function(){
+  var page=location.pathname.replace(/\/$/,'/index.html').split('/').pop()||'index.html';
+  page=page.replace('.html','').replace('index','home');
+  var q=[];function t(n,d){if(window.umami&&umami.track){umami.track(n,d)}else{q.push([n,d])}}
+  var fl=setInterval(function(){if(window.umami&&umami.track){q.forEach(function(e){umami.track(e[0],e[1])});q=[];clearInterval(fl)}},500);setTimeout(function(){clearInterval(fl)},20000);
+  /* scroll depth: 25 / 50 / 75 / 100 % of the page, once each */
+  var done={};function sc(){var h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;var p=scrollY/h*100;[25,50,75,100].forEach(function(m){if(!done[m]&&p>=m-1){done[m]=1;t('Scroll '+m+'%',{page:page})}})}
+  addEventListener('scroll',sc,{passive:true});
+  /* sections reached: case pages use the section-line nav, the homepage its main sections */
+  function sections(){var seen={},els=[];
+    [].slice.call(document.querySelectorAll('.cs-pn a[href^="#"]')).forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));var n=(a.getAttribute('aria-label')||a.title||a.textContent||'').trim();if(el)els.push([el,n||el.id])});
+    if(!els.length)[].slice.call(document.querySelectorAll('section.hero, section.sl, section.ai2, section.rv, section.xp')).forEach(function(el){var map={hero:'Hero',sl:'Selected works',ai2:'AI',rv:'Reviews',xp:'Contact'};var n=map[(el.className||'').split(' ')[0]]||el.id||'';if(n)els.push([el,n])});
+    if(!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=e.target.__secName;if(!seen[n]){seen[n]=1;t('Section: '+n,{page:page})}}})},{rootMargin:'0px 0px -40% 0px'});
+    els.forEach(function(p){p[0].__secName=p[1];io.observe(p[0])})}
+  /* clicks on links and buttons */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+    var label=(a.getAttribute('aria-label')||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,40)||'(icon)';var href=a.getAttribute('href')||'';
+    if(/^https?:/.test(href)&&href.indexOf(location.host)<0){var host=href.split('/')[2].replace('www.','');t('Outbound: '+host,{page:page,label:label})}
+    else if(/case-study\.html/.test(href)){t('Open case: '+href.replace('.html','').split('#')[0],{page:page,label:label})}
+    else{t('Click: '+label,{page:page})}},true);
+  if(document.readyState!=='loading')setTimeout(sections,1500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(sections,1500)});
+})();
+</script>
 </head><body><div id="dc-root">
 <div class="oa" data-theme="{{ theme }}">
 <!-- NAV (same as the homepage) -->
