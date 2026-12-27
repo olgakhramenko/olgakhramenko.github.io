@@ -303,6 +303,8 @@ p{margin:0}
 .elist{position:absolute;top:0;right:0;left:0;z-index:1;padding-top:80px;height:80px;overflow:hidden;border-radius:25px;background:#F6F6F6;transition:height .5s var(--ease)}
 .elist.open{height:auto}
 .elist .inner{display:flex;flex-direction:column;gap:25px;padding:10px;visibility:hidden}
+/* menu-top-air: Home is the first item, so the list gets air above it */
+.elist .inner{padding-top:22px}
 .elist.open .inner{visibility:visible}
 .elist .grp{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .elist .gt{font-size:22px;line-height:24.2px;color:#9A98A1}
