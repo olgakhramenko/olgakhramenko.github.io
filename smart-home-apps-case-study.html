@@ -1,4 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart-home apps — case study by Olga Akhramenko</title>
+<meta name="description" content="Klarstein and Blumfeldt: two live iOS & Android apps people use every day to run their home devices.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Olga Akhramenko">
+<meta property="og:title" content="Smart-home apps — case study by Olga Akhramenko">
+<meta property="og:description" content="Klarstein and Blumfeldt: two live iOS & Android apps people use every day to run their home devices.">
+<meta property="og:url" content="https://olgakhramenko.github.io/smart-home-apps-case-study.html">
+<meta property="og:image" content="https://olgakhramenko.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hi! I’m Olga!">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smart-home apps — case study by Olga Akhramenko">
+<meta name="twitter:description" content="Klarstein and Blumfeldt: two live iOS & Android apps people use every day to run their home devices.">
+<meta name="twitter:image" content="https://olgakhramenko.github.io/og-image.png">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&display=swap">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="16" fill="%23B7B2FF"/%3E%3Cg transform="translate%2813 13%29 scale%28.38%29"%3E%3Crect width="100" height="100" rx="17" fill="%23000"/%3E%3Cpath d="M10 38C12 24 28 13 44 9C49 21 68 30 90 31V58C90 78 72 90 50 90C28 90 10 78 10 58Z" fill="%23fff"/%3E%3Ccircle cx="31" cy="46" r="7.5" fill="%23000"/%3E%3Ccircle cx="69" cy="46" r="7.5" fill="%23000"/%3E%3Cpath d="M42 61.5H58A8 8 0 0 1 42 61.5Z" fill="%23000"/%3E%3Ccircle cx="64" cy="12" r="4.7" fill="%23fff"/%3E%3Ccircle cx="78" cy="12" r="4.7" fill="%23fff"/%3E%3C/g%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEgUlEQVR4AbxXa0glZRh+ZkwswUIEAzWT+rFiiFdi95iItKVItbimqHkJEqUf/jEvFa6rieXZxV/9yUgQNRZFwqPiGm2sqIHkZU2RzILAFWlxk0V39bBevn3fT2fOOeMczxHR4Xtnnvf2vO/55ptv5qgwHEP94uLtftF62yZGSR4SFqcSm3hIPKPE8R1zG8pBb+DuXfH8kE1YITBOQaVQkEwSRPh0Q0EQ8SQTSRlzUxPNU1PCl3Q5ZAPDAyLGvoFZRUE1iQ/O6GBuBahZW8Uk1+QysoF9gTzq8gIbzkliZE0qpv48KCw0NVWEz3cIVPEsqPv7KKKpkTNxnh1wTSHwqUqnWHeF96m7e7N30PvTTXTdqj+RcM7sH7+COdzxCyBSpUURaRawt7eHz2qS8GXdO2hrr8aPtxpOJJzzxbXLkoO5zGqQLVKlxfcSgSPj96lBLP41ccTu5+eH0tJS9PT0IDg4WPrDw8OxurqKoqIilJSUSKz5mIO5ZKDhRD/+ZdVg09X79//UsQaSkpKwuLiI1tZWZGdno7e3F/7+/lhfX8fIyAiWlpakMN7Y2NDS8N+Df3VsBG4beLpj12N9fX3R3t6O8fFxRERE6Pbk5GSMjY0hKCgI+fn5mJiYwOjoqMR2uyP/yZNHeo4RuG3AObC5uRnFxcXOJh3Hx8djfn4eVqsViYmJ4GZ1pxfAYwMJCQmoqKg4liogIADV1dWYnJzE9vY25ubm5O3JzMw8No+dHhvIycnhOCmbm5uYnp7Gzs6O1J1PbGPf1tYWoqOjkZWVhbS0NOcQU+yxgcDAQD2R7zlPc3l5uW7TANvYxzGaTVFonWuKm6vHBrQ8fsx4alkfHh7mi4toNo5ZXl528R2neN1ASEgIBgcHUVBQgKGhoSOcAwMDKCwslD7eF44EuDF4bGB3d1dPzcjIQGdnJ6KionSbBvi+d3R0ID09XTOZrhXdeQg8NrCysnIY6nrhX5yamgoWxq7eA82bW+GxAe3eHlA6znFxcQgNDZXC2OFxoP7+fofiBnlsYGZmBjab7Uh6WFgYurq6pDA2BrCPt22j3ah7bIATeHEtLCww9Ep4QyorK/Mq1qsGeAOyWCxoa2uD86I0VuD9v6WlBSkpKeANyeg309028Oorb7jE89uNX7X8OObm5qKurg4NDQ1Samtrwdsuv4IrKyvlduyc/Pprcc6qC1bpq+SBi+VQsVy6isgLFw81x2VtbQ3d3d1obGxEfX29lKamJvT19YFnyhF5gJjjzcT3DhTDmWurisAsTA4fHx+0WH/DN4138MnHN/BR3vUTCed8/dUvkoO5TEqAa6tCgWkDoENVVcTGvI0Pr1ahIK/+RMI5cbGXwRxEZTq4tvqcgjb6MH1qGnGWRoHHqsAP6rvvK3/TS+v6WdYy46Zffy39ivKPfAo27bhJs3DPLPAsbFRr9rEd3zK3bCAnR9l74UVYaFVaybnHjrMQ5ia5QbUucU2uIRtgkJqq2DM+UD6nz/S3SG+lv2tjJP8TPtWQHAJjRPI9c2dcUWq4FulyPAMAAP//BC+LDAAAAAZJREFUAwBUKSkGaLS0KgAAAABJRU5ErkJggg==">
