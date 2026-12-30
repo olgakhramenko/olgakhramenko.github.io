@@ -4529,4 +4529,26 @@ if(this.heroStop)this.heroStop();if(this.klfStop)this.klfStop();if(this.kdStop)t
   E.forEach(function(x){x.n.addEventListener(x.ev,function(e){var f=vals[x.k];if(typeof f==='function')f(e)})});
   window.__dcRender();
   if(comp.componentDidMount)comp.componentDidMount();
-})();</script></body></html>
+})();</script><style id="mfix">
+/* Phone only: the section-dash bar hides while scrolling down, returns on scroll up (30 Dec) */
+@media (max-width:767.98px){
+  /* Top section bar steps aside while reading: hides on scroll down, comes back on scroll up. The bottom menu stays. */
+  .cs-pn{transition:translate .35s cubic-bezier(.3,.7,.2,1),opacity .35s ease!important}
+  html.mf-hide .cs-pn{translate:0 -160%}
+}
+</style>
+<script>
+(function(){
+  var mq=matchMedia('(max-width:767.98px)'),root=document.documentElement,lastY=scrollY,acc=0;
+  addEventListener('scroll',function(){
+    if(!mq.matches){root.classList.remove('mf-hide');return}
+    var y=scrollY,d=y-lastY;lastY=y;
+    if(document.querySelector('.elist.open')||y<80){root.classList.remove('mf-hide');acc=0;return}
+    acc=(d>0)===(acc>0)?acc+d:d;
+    if(acc>24)root.classList.add('mf-hide');
+    else if(acc<-24)root.classList.remove('mf-hide');
+    if(innerHeight+y>=document.documentElement.scrollHeight-40)root.classList.remove('mf-hide');
+  },{passive:true});
+})();
+</script>
+</body></html>
